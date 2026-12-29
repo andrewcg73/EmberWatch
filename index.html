@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emberwatch tower defense</title>
+<meta name="claude:search" content="Emberwatch is a 3D fantasy tower defense game on a floating island at dusk. The player builds and upgrades towers, casts spells and survives 20 waves, ending with the Frost Dragon boss. Clearing waves earns tokens in five rarities that unlock weapons, towers, spells and wizards in a collection. Low-poly models, warm light, snowstorm finale.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='20.5' cy='11.5' r='11' fill='%23ff8a3a' opacity='.35'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M4.5 27.5 18 14' stroke='%234a2114' stroke-width='7.5'/%3E%3Cpath d='M4.5 27.5 18 14' stroke='%23c8622e' stroke-width='4'/%3E%3Cpath d='M4.5 27.5 7 25' stroke='%23ffc845' stroke-width='4'/%3E%3C/g%3E%3Cpath d='M20.5 1.5 23.4 8.6 30.5 11.5 23.4 14.4 20.5 21.5 17.6 14.4 10.5 11.5 17.6 8.6Z' fill='%23ffc845' stroke='%234a2114' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: 'Alegreya Sans'; font-weight: 500; font-display: swap; src: url(lib/alegreya-sans-500.woff2) format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; font-display: swap; src: url(lib/alegreya-sans-700.woff2) format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 800; font-display: swap; src: url(lib/alegreya-sans-800.woff2) format('woff2'); }
+@font-face { font-family: 'Grenze Gotisch'; font-weight: 600 700; font-display: swap; src: url(lib/grenze-gotisch.woff2) format('woff2'); }
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="title">
+<canvas id="view" aria-label="Game board"></canvas>
+<div id="popups" aria-hidden="true"></div>
+<div id="vignette"></div>
+
+<header id="top" class="hud">
+  <div class="slab" id="vitals">
+    <span title="Crystal health"><img id="heartIcon" alt="Crystal health"><b id="lives">20</b></span>
+    <span title="Gold"><img id="coinIcon" alt="Gold"><b id="gold">0</b></span>
+  </div>
+  <div class="slab" id="waveBox">
+    <div><b id="waveNo">Wave 1 of 20</b><div id="next"></div></div>
+    <button id="go" class="hot">Start wave</button>
+  </div>
+  <div class="slab" id="tools">
+    <button id="speed" title="Game speed (F)">1x</button>
+    <button id="pause" title="Pause (P)">Pause</button>
+    <button id="openCol" title="Collection (C)">Collection</button>
+    <button id="sound" title="Sound (M)">Sound on</button>
+  </div>
+</header>
+
+<div id="boss" class="hud" hidden><b>The Frost Dragon</b><div class="track"><i id="bossHp"></i><i id="bossIce"></i><u style="left:33%"></u><u style="left:66%"></u></div></div>
+<div id="banner" class="hud" role="status"><b></b><span></span></div>
+<div id="toasts" role="status"></div>
+<div id="titleCard" aria-hidden="true"><b></b><span></span></div>
+
+<aside id="panel" class="slab hud" hidden></aside>
+<div id="spells" class="hud"></div>
+<footer id="bar" class="hud"><p id="hint"></p><div id="cards"></div></footer>
+
+<section id="start" class="cover">
+  <h1>Emberwatch</h1>
+  <p>Guard the ember crystal through twenty waves. The Frost Dragon comes on the last.</p>
+  <div class="row"><button id="play" class="hot big" disabled>Loading</button><button id="startCol" class="big" disabled>Collection</button></div>
+  <p class="keys">Drag to turn the camera, right-drag to move it, scroll to zoom. Keys: 1 to 0 pick towers, Space starts a wave, Z and X cast spells.</p>
+</section>
+
+<section id="end" class="cover veil" hidden></section>
+<section id="paused" class="cover veil" hidden>
+  <h2>Paused</h2>
+  <div class="row"><button id="resume" class="hot big">Resume</button><button id="restart" class="big">Restart</button></div>
+</section>
+
+<section id="collection" hidden aria-label="Collection">
+  <div class="colhead"><h2>Collection</h2><button id="closeCol" class="hot">Done</button></div>
+  <p>Clear waves and beat bosses to earn tokens. Four of one rarity fuse into one of the next.</p>
+  <div id="tokenRow"></div>
+  <div id="shelves"></div>
+</section>
+
+<script src="lib/three.min.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/models.js"></script>
+<script src="js/world.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/collection.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
